@@ -157,6 +157,12 @@
   animation: packet-pulse 2.2s ease-in-out infinite;
 }
 
+/* Kursor pada logo navbar: garis bawah berkedip saat kursor menyentuhnya */
+.nav-logo:hover .logo-caret,
+.nav-logo:focus-visible .logo-caret {
+  animation: cursor-blink 1.1s steps(1, end) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -169,5 +175,9 @@
   }
   svg animateMotion {
     display: none;
+  }
+  .nav-logo:hover .logo-caret,
+  .nav-logo:focus-visible .logo-caret {
+    animation: none;
   }
 }
