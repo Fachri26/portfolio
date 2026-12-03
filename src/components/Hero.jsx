@@ -6,7 +6,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { FiArrowDown, FiFileText, FiGithub, FiLinkedin } from "react-icons/fi";
+import { FiArrowDown, FiFileText, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
 import { profile } from "../data/contacts";
 import { EASE_SOFT } from "../lib/motion";
 
@@ -226,6 +226,13 @@ function Hero() {
                 className="rounded-lg p-2 text-lg text-mute transition-colors hover:text-glow"
               >
                 <FiLinkedin aria-hidden="true" />
+              </a>
+              <a
+                href={`mailto:${profile.email}`}
+                aria-label="Email"
+                className="rounded-lg p-2 text-lg text-mute transition-colors hover:text-glow"
+              >
+                <FiMail aria-hidden="true" />
               </a>
             </div>
           </motion.div>
