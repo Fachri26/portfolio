@@ -56,8 +56,8 @@ src/
 ## Editing content
 
 - **Identity, email, socials, stats:** `src/data/contacts.js`
-- **Resume:** set `resume: "/resume.pdf"` in `contacts.js` after placing the file
-  in `public/`. While it is `null`, the Download CV button stays hidden.
+- **Resume:** set `resume: "/resume_fix.pdf"` in `contacts.js` after placing the file
+  in `public/`. While it is `null`, the View CV button stays hidden.
 - **Projects:** `src/data/projects.js`. Descriptions are derived from each repo
   description and primary language. `featured.repo` stays `null` until the team
   repository is public.

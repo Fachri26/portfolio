@@ -127,6 +127,18 @@ function Portrait() {
   );
 }
 
+// Fade-up bertahap saat hero pertama kali tampil. Setiap anak bergerak naik
+// 24px lalu memudar masuk, dengan jeda 0,09 detik antar elemen.
+const heroParent = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.09, delayChildren: 0.02 } },
+};
+
+const heroItem = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE_SOFT } },
+};
+
 function Hero() {
   const reduceMotion = useReducedMotion();
 
@@ -137,29 +149,46 @@ function Hero() {
     >
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16">
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: EASE_SOFT }}
+          initial={reduceMotion ? "show" : "hidden"}
+          animate="show"
+          variants={heroParent}
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-edge/80 bg-panel/70 px-3 py-1 text-xs text-mute">
+          <motion.div
+            variants={heroItem}
+            className="inline-flex items-center gap-2 rounded-full border border-edge/80 bg-panel/70 px-3 py-1 text-xs text-mute"
+          >
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:hidden" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
             Open to internships &amp; junior roles
-          </div>
+          </motion.div>
 
-          <h1 className="mt-6 font-display text-[2.1rem] font-semibold leading-[1.06] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
+          <motion.h1
+            variants={heroItem}
+            className="mt-6 font-display text-[2.1rem] font-semibold leading-[1.06] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]"
+          >
             {profile.name}
-          </h1>
+          </motion.h1>
 
-          <p className="mt-5 text-lg leading-snug text-mute sm:text-xl">
+          <motion.p
+            variants={heroItem}
+            className="mt-5 text-lg leading-snug text-mute sm:text-xl"
+          >
             <span className="text-ink">{profile.role}</span>, building <Typewriter />
-          </p>
+          </motion.p>
 
-          <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-mute">{profile.summary}</p>
+          <motion.p
+            variants={heroItem}
+            className="mt-5 max-w-lg text-[15px] leading-relaxed text-mute"
+          >
+            {profile.summary}
+          </motion.p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <motion.div
+            variants={heroItem}
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
             <a
               href="#projects"
               className="inline-flex items-center gap-2 rounded-xl bg-accent-strong px-5 py-2.5 text-sm font-semibold text-white shadow-[0_14px_30px_-16px_rgba(47,91,255,0.95)] transition-colors hover:bg-accent-deep"
@@ -199,10 +228,16 @@ function Hero() {
                 <FiLinkedin aria-hidden="true" />
               </a>
             </div>
-          </div>
+          </motion.div>
         </motion.div>
 
-        <Portrait />
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 28, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.9, delay: 0.45, ease: EASE_SOFT }}
+        >
+          <Portrait />
+        </motion.div>
       </div>
     </section>
   );

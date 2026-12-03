@@ -9,7 +9,7 @@ export const profile = {
   github: "https://github.com/Fachri26",
   linkedin: "https://linkedin.com/in/muhammad-fachri-wiryansyah",
   location: "Jakarta, Indonesia",
-  resume: "/resume.pdf",
+  resume: "/resume_fix.pdf",
   education: {
     school: "UPN Veteran Jakarta",
     program: "Informatics",
